@@ -583,6 +583,100 @@ GENÇTEK'i Keşfet →
 </div>
 
 </footer>
+<!-- GENÇTEK ÜYELİK SİSTEMİ -->
+<section id="uyelik" style="padding:60px 20px;text-align:center;background:#0c192c;">
+<h2>GENÇTEK'e <span style="color:#35aaff;">Katıl!</span></h2>
+<p>Hesabını oluştur ve gençlerle birlikte üretmeye başla.</p>
 
+<div style="max-width:400px;margin:30px auto;background:#122642;padding:25px;border-radius:15px;">
+
+<input id="email" type="email" placeholder="E-posta adresin"
+style="width:100%;padding:14px;margin:10px 0;border-radius:8px;border:0;">
+
+<input id="password" type="password" placeholder="Şifren"
+style="width:100%;padding:14px;margin:10px 0;border-radius:8px;border:0;">
+
+<button onclick="kayitOl()" style="width:100%;padding:14px;background:#168cff;color:white;border:0;border-radius:8px;margin-top:10px;">
+Kayıt Ol
+</button>
+
+<button onclick="girisYap()" style="width:100%;padding:14px;background:#203c60;color:white;border:0;border-radius:8px;margin-top:10px;">
+Giriş Yap
+</button>
+
+<button onclick="cikisYap()" style="width:100%;padding:14px;background:#26364b;color:white;border:0;border-radius:8px;margin-top:10px;">
+Çıkış Yap
+</button>
+
+<p id="mesaj" style="margin-top:20px;color:#55baff;"></p>
+
+</div>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCxdbIUevzgovUEdaYirxgK6yqSRhs1LUQ",
+authDomain: "genctek-21fd6.firebaseapp.com",
+projectId: "genctek-21fd6",
+storageBucket: "genctek-21fd6.firebasestorage.app",
+messagingSenderId: "449755772216",
+appId: "1:449755772216:web:f48ae46d67d644e71f3dcd",
+measurementId: "G-Z5RWG8WJYS"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const mesaj = document.getElementById("mesaj");
+
+window.kayitOl = async function() {
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+try {
+await createUserWithEmailAndPassword(auth,email,password);
+mesaj.innerText = "GENÇTEK'e başarıyla kayıt oldun!";
+} catch(error) {
+mesaj.innerText = "Hata: " + error.message;
+}
+};
+
+window.girisYap = async function() {
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+
+try {
+await signInWithEmailAndPassword(auth,email,password);
+mesaj.innerText = "Giriş başarılı! Hoş geldin.";
+} catch(error) {
+mesaj.innerText = "Giriş başarısız. Bilgilerini kontrol et.";
+}
+};
+
+window.cikisYap = async function() {
+try {
+await signOut(auth);
+mesaj.innerText = "Çıkış yapıldı.";
+} catch(error) {
+mesaj.innerText = "Çıkış yapılamadı.";
+}
+};
+
+onAuthStateChanged(auth, user => {
+if(user) {
+mesaj.innerText = "Giriş yapıldı: " + user.email;
+}
+});
+    </script>
 </body>
 </html>

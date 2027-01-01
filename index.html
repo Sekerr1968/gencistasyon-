@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+
+<title>GENÇTEK | Gelecek Gençlerle Şekillenir</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080f20;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(8,15,32,0.95);
+    border-bottom: 1px solid #1c3150;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: #35aaff;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #d5e1f1;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #35aaff;
+}
+
+.nav-button {
+    background: #168cff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+    radial-gradient(ellipse at top, #12335e 0%, #080f20 65%);
+    padding: 100px 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid #247bd0;
+    color: #55baff;
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #35aaff;
+}
+
+.hero p {
+    color: #a9bad0;
+    font-size: 18px;
+    max-width: 650px;
+    margin: 0 auto 35px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary {
+    background: #168cff;
+    color: white;
+}
+
+.primary:hover {
+    background: #006bd1;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    border: 1px solid #35aaff;
+    color: #35aaff;
+}
+
+.secondary:hover {
+    background: #12335e;
+}
+
+/* SECTION */
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-title h2 span {
+    color: #35aaff;
+}
+
+.section-title p {
+    color: #91a5bf;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg, #122642, #0d1b30);
+    border: 1px solid #203c60;
+    border-radius: 16px;
+    padding: 32px 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #35aaff;
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #9fb1c8;
+    font-size: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #0c192c;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 span {
+    color: #35aaff;
+}
+
+.about-content p {
+    color: #a9bad0;
+    font-size: 17px;
+}
+
+/* STEPS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 55px;
+    height: 55px;
+    background: #168cff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.step p {
+    color: #9fb1c8;
+    margin-top: 10px;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    background: linear-gradient(120deg, #10345e, #0b1930);
+    border: 1px solid #244c76;
+    border-radius: 20px;
+    padding: 65px 20px;
+    margin-bottom: 70px;
+}
+
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #b0c3d9;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050b16;
+    border-top: 1px solid #1c3150;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #35aaff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #8296af;
+    font-size: 14px;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #a9bad0;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #35aaff;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 17px 0;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<div class="container navbar">
+
+<div class="logo">GENÇ<span>TEK</span></div>
+
+<nav>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#projeler">Projeler</a>
+<a href="#fikirler">Fikir Havuzu</a>
+<a href="#egitim">Eğitim</a>
+<a href="#hakkimizda">Hakkımızda</a>
+<a href="#katil" class="nav-button">Bize Katıl</a>
+</nav>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<div class="hero" id="anasayfa">
+<div class="hero-content">
+
+<div class="badge">
+GENÇ FİKİRLER • GÜÇLÜ YARINLAR
+</div>
+
+<h1>
+Gelecek <span>Gençlerle</span><br>
+Şekillenir.
+</h1>
+
+<p>
+Hayallerini projelere dönüştür, yeni fikirler keşfet,
+kendini geliştir ve geleceği birlikte inşa et.
+GENÇTEK ile üretmeye başla!
+</p>
+
+<div class="buttons">
+<a href="#projeler" class="btn primary">
+Projeleri Keşfet →
+</a>
+
+<a href="#hakkimizda" class="btn secondary">
+Bizi Tanı
+</a>
+</div>
+
+</div>
+</div>
+
+<!-- PLATFORM -->
+
+<section id="projeler">
+<div class="container">
+
+<div class="section-title">
+<h2>GENÇTEK <span>Dünyası</span></h2>
+<p>Fikirlerini geliştir, üret ve geleceğe katkı sağla.</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">🚀</div>
+<h3>Proje Merkezi</h3>
+<p>
+Hayata geçirmek istediğin projeleri keşfet.
+Projelerini geliştir ve ekip arkadaşları bul.
+</p>
+</div>
+
+<div class="card" id="fikirler">
+<div class="card-icon">💡</div>
+<h3>Fikir Havuzu</h3>
+<p>
+Aklındaki fikirleri paylaş.
+Diğer gençlerin fikirlerinden ilham al.
+</p>
+</div>
+
+<div class="card" id="egitim">
+<div class="card-icon">📚</div>
+<h3>Eğitim Merkezi</h3>
+<p>
+Yazılım, teknoloji, bilim ve girişimcilik
+alanlarında kendini geliştir.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="hakkimizda">
+<div class="container">
+
+<div class="about-content">
+
+<h2>Biz <span>GENÇTEK'iz!</span></h2>
+
+<p>
+GENÇTEK, gençlerin fikirlerini özgürce paylaşabildiği,
+projeler geliştirebildiği ve birlikte üretebildiği
+bir teknoloji ve iş birliği platformudur.
+
+<br><br>
+
+Amacımız gençleri bir araya getirmek,
+onların yeteneklerini keşfetmelerine yardımcı olmak
+ve topluma fayda sağlayan projelerin gelişmesine
+katkıda bulunmaktır.
+
+<br><br>
+
+Çünkü inanıyoruz: Büyük değişimler küçük fikirlerle başlar.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+<h2>GENÇTEK'te <span>Nasıl İlerlersin?</span></h2>
+<p>Fikrinden projene uzanan yolculuk.</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-number">1</div>
+<h3>Fikrini Keşfet</h3>
+<p>İlgi alanlarını belirle ve yeni fikirler üret.</p>
+</div>
+
+<div class="step">
+<div class="step-number">2</div>
+<h3>Ekibini Oluştur</h3>
+<p>Senin gibi üretmek isteyen gençlerle tanış.</p>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+<h3>Projeni Geliştir</h3>
+<p>Birlikte çalış ve fikirlerini hayata geçir.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+
+<div class="container" id="katil">
+<div class="cta">
+
+<h2>Geleceği Birlikte İnşa Edelim!</h2>
+
+<p>
+Senin de bir fikrin varsa GENÇTEK'te yerin hazır.
+</p>
+
+<a href="#projeler" class="btn primary">
+GENÇTEK'i Keşfet →
+</a>
+
+</div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-logo">GENÇTEK</div>
+
+<p>Genç Fikirler, Güçlü Yarınlar.</p>
+
+<div class="footer-links">
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#projeler">Projeler</a>
+<a href="#hakkimizda">Hakkımızda</a>
+</div>
+
+<p>© 2027 GENÇTEK. Tüm hakları saklıdır.</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
